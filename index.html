@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft Certifications Practice Simulator</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'media' };
+    </script>
+</head>
+
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white min-h-screen">
+    <div class="max-w-5xl mx-auto p-6">
+        <div class="flex justify-between items-center">
+            <h1 class="text-4xl font-bold">Microsoft Certifications Practice Simulator</h1>
+        </div>
+
+        <section>
+            <div class="mt-8 bg-white dark:bg-slate-800 rounded-xl p-6 shadow">
+                <h2 class="text-2xl font-semibold">Table of attempts</h2>
+
+                <div id="attempts"class="mt-4 mb-2"></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="mt-8 bg-white dark:bg-slate-800 rounded-xl p-6 shadow">
+
+
+                <h2 class="text-2xl font-semibold">New exam</h2>
+
+                <label for="certification" class="block mt-4 mb-2">
+                    Certifications
+                </label>
+
+                <select id="certification" name="certification"
+                    class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-blue-400 dark:focus:ring-blue-400">
+
+                    <option value="AZ900" selected>
+                        AZ-900 - Microsoft Azure Fundamentals
+                    </option>
+
+                    <option value="AZ104">
+                        AZ-104 - Azure Administrator Associate
+                    </option>
+
+                    <option value="AZ305">
+                        AZ-305 - Azure Solutions Architect Expert
+                    </option>
+
+                    <option value="AI102">
+                        AI-102 - Azure AI Engineer Associate
+                    </option>
+
+                </select>
+
+
+
+                <label class="block mt-4 mb-2">Amount of questions</label>
+                <select id="questionsAmount"
+                    class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-blue-400 dark:focus:ring-blue-400">
+                    <option>10</option>
+                    <option>20</option>
+                    <option>30</option>
+                    <option>40</option>
+                    <option>50</option>
+                    <option>60</option>
+                    <option>70</option>
+                    <option>80</option>
+                    <option>90</option>
+                    <option>100</option>
+                </select>
+                <button class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white rounded p-3"
+                    onclick="startExam(event)">Start exam</button>
+
+            </div>
+        </section>
+
+
+
+
+        <section>
+            <div id="exam" class="hidden mt-8 bg-white dark:bg-slate-800 rounded-xl p-6 shadow">
+            </div>
+        </section>
+
+
+        <section>
+            <div id="results" class="hidden mt-8 bg-white dark:bg-slate-800 rounded-xl p-6 shadow">
+            </div>
+    </div>
+
+    </section>
+
+
+    <section>
+        <div id="options"></div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/events.js"></script>
+    <script src="./js/questions/questions-AZ900.js"></script>
+
+</body>
+
+</html>
