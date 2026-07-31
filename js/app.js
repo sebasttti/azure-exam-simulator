@@ -17,7 +17,8 @@ function startExam(event) {
 
   const certificationName = document.getElementById('certification').value;
 
-  const questions = window[`questions_${certificationName}`];
+  const questions = window[certificationName]['questions'];
+
   const questionsAmount = document.getElementById('questionsAmount').value;
 
   const examQuestions = sortQuestionsRandomly(questions,questionsAmount)
@@ -208,7 +209,7 @@ function verifyExamParameters() {
     return false;
   }
 
-  if (!window[`questions_${certification}`]) {
+  if (!window[certification]) {
     errorMessage('Certification questions list is not available');
     return false;
   }
@@ -370,4 +371,21 @@ function deleteAttempt(index) {
 
     renderAttempts();
   });
+}
+
+function fillCertificationSelect(){
+   const select = document.getElementById('certification');
+
+  select.innerHTML = '';
+
+  Object.entries(window)
+    .filter(([key]) => key.startsWith('questions_'))
+    .forEach(([key, certification]) => {
+      const option = document.createElement('option');
+
+      option.value = key;
+      option.textContent = `${certification.name} - ${certification.description} (${certification.questions.length} questions)`;
+
+      select.appendChild(option);
+    });
 }
