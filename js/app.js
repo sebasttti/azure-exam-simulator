@@ -20,11 +20,23 @@ function startExam(event) {
   const questions = window[`questions_${certificationName}`];
   const questionsAmount = document.getElementById('questionsAmount').value;
 
-  const examQuestions = [...questions].sort(() => Math.random() - 0.5).slice(0, questionsAmount);
+  const examQuestions = sortQuestionsRandomly(questions,questionsAmount)
 
   currentExam.questions = examQuestions;
 
   renderExam(examQuestions);
+}
+
+function sortQuestionsRandomly(questions, amount) {
+  const shuffled = [...questions];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled.slice(0, amount);
 }
 
 function renderExam(questions) {
