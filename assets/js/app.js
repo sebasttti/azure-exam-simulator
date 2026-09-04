@@ -189,6 +189,10 @@ function finishExam(event) {
 
   examDiv.innerHTML = html;
   examDiv.classList.remove('hidden');
+  examDiv.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
 }
 
 function verifyExamParameters() {

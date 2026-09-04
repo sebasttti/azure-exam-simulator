@@ -1,0 +1,30 @@
+{
+  "name": "microsoft_exam_simulator",
+  "version": "1.0.0",
+  "description": "A lightweight, client-side exam simulator for **Microsoft Azure certifications**",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "npx @tailwindcss/cli -i ./src/css/vendors.css -o ./assets/css/vendors.css --minify",
+    "build:js": "npx esbuild ./src/js/vendors.js --bundle --minify --outfile=./assets/js/vendors.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sebasttti/azure-exam-simulator.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sebasttti/azure-exam-simulator/issues"
+  },
+  "homepage": "https://github.com/sebasttti/azure-exam-simulator#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "esbuild": "^0.28.2",
+    "sweetalert": "^2.1.2",
+    "sweetalert2": "^11.26.25",
+    "tailwindcss": "^4.3.3"
+  }
+}
